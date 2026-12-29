@@ -10,6 +10,13 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-FF6600.svg" alt="License" /></a>
     <a href="#开源许可"><img src="https://img.shields.io/badge/2DGS-%E9%9D%9E%E5%95%86%E7%94%A8-e0a33e.svg" alt="2DGS" /></a>
   </p>
+  <p>
+    <a href="https://weareshmily.top/meshsplat/"><b>官网</b></a>
+    &nbsp;·&nbsp;
+    <a href="https://pan.quark.cn/s/690ee275c9a2">夸克网盘下载</a>
+    &nbsp;·&nbsp;
+    <a href="https://pan.baidu.com/s/1UXEgYAeK8Uwss0Oam1xPeQ?pwd=4v5w">百度网盘下载</a>
+  </p>
 </div>
 
 把现场绕拍的照片、视频或已有的影像 + 稠密点云丢进来，MeshSplat 走完七个阶段，直接产出 **高斯模型 PLY、三角网格、Cesium 3D Tiles**，并在内置的源码级 SuperSplat 视口里查看、编辑、导出。
@@ -20,8 +27,21 @@
 
 ---
 
+## 下载安装
+
+| 渠道 | 地址 | 说明 |
+| --- | --- | --- |
+| 官网 | <https://weareshmily.top/meshsplat/> | 功能演示、截图与更新说明 |
+| 夸克网盘 | <https://pan.quark.cn/s/690ee275c9a2> | 安装包 `MeshSplat-0.2.0-win-x64-setup.exe` |
+| 百度网盘 | <https://pan.baidu.com/s/1UXEgYAeK8Uwss0Oam1xPeQ?pwd=4v5w> | 同上，提取码 `4v5w` |
+
+两个网盘渠道任选其一，安装包完全相同。安装后首次启动需指定工程根目录；`engines/` 已随安装包打包，无需另外准备。
+
+---
+
 ## 目录
 
+- [下载安装](#下载安装)
 - [功能概览](#功能概览)
 - [七阶段流水线](#七阶段流水线)
 - [训练引擎](#训练引擎)
@@ -148,6 +168,8 @@ pnpm package:win
 | `scripts/publish-setup.ps1` | `src-tauri\target\release\bundle\nsis\*setup.exe` → `release\` | 统一发布安装包和 SHA256 |
 
 > 只改前端 / Rust 代码、不动引擎时，如果 `build\dist\engines.7z` 已存在，可用 `pnpm tauri:build` 快速重打包；否则请跑 `pnpm package:win`。
+
+已发布的 **v0.2.0** 安装包见 [下载安装](#下载安装)。
 
 ## 目录结构
 
