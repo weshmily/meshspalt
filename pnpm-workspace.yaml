@@ -1,0 +1,7 @@
+# 单包项目不需要 workspace 包列表；这个文件只用来放 pnpm 的构建脚本白名单配置。
+# pnpm 10+ 默认不跑依赖的构建脚本；这两个是必需的（esbuild 要下二进制，vue-demi 要生成适配层）
+allowBuilds:
+  esbuild: true
+  vue-demi: true
+  # splat-transform 在浏览器中只用 JS/Wasm；webgpu 的原生 Node 绑定不安装也不执行
+  webgpu: false

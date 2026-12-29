@@ -1,0 +1,29 @@
+[package]
+name = "mesh-splat"
+version = "0.1.0"
+description = "MeshSplat desktop: images/video -> gaussian splats + mesh + 3D Tiles"
+edition = "2021"
+rust-version = "1.77"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+png = "0.18"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+

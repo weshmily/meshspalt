@@ -1,0 +1,46 @@
+{
+  "name": "meshsplat",
+  "private": false,
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "description": "MeshSplat 桌面端：图片/视频 → 高斯模型 + 网格 + 3D Tiles",
+  "scripts": {
+    "dev": "vite",
+    "app": "tauri dev",
+    "build": "vue-tsc --noEmit && vite build",
+    "build:exe": "pnpm build && cargo build --manifest-path src-tauri/Cargo.toml --release --features custom-protocol",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "typecheck:supersplat": "tsc -p src/supersplat/tsconfig.json --noEmit",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build && pwsh -NoProfile -File scripts/publish-setup.ps1",
+    "package:win": "pwsh -NoProfile -File scripts/build-installer.ps1"
+  },
+  "dependencies": {
+    "@playcanvas/pcui": "6.2.0",
+    "@playcanvas/splat-transform": "3.13.1",
+    "@tauri-apps/api": "^2.2.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "i18next": "27.2.9",
+    "i18next-browser-languagedetector": "8.3.1",
+    "i18next-http-backend": "4.1.2",
+    "mediabunny": "1.66.5",
+    "pinia": "^2.3.1",
+    "playcanvas": "2.24.3",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.0",
+    "@types/node": "^22.10.5",
+    "@types/wicg-file-system-access": "2023.10.7",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@webgpu/types": "0.1.74",
+    "sass": "1.108.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7",
+    "vue-tsc": "^2.2.0"
+  }
+}

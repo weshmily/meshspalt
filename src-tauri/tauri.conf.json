@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "MeshSplat",
+  "version": "0.2.0",
+  "identifier": "com.meshsplat.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://127.0.0.1:5178",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "MeshSplat",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1120,
+        "minHeight": 700,
+        "center": true,
+        "theme": "Dark"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "resources": {
+      "../build/dist/engines.7z": "engines.7z",
+      "../build/dist/7zr.exe": "7zr.exe"
+    },
+    "windows": {
+      "nsis": {
+        "compression": "none",
+        "installerHooks": "windows/hooks.nsh"
+      }
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "shortDescription": "图片/视频 → 高斯模型 + 网格 + 3D Tiles",
+    "longDescription": "MeshSplat：现场素材一键出高斯模型、三角网格与 Cesium 3D Tiles 切片。",
+    "publisher": "MeshSplat"
+  }
+}
